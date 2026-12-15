@@ -1,31 +1,20 @@
 #include <iostream>
-using namespace std;
+#include <string>
 
 int main() {
-    int n;
-    cin >> n; // number of boards
+    int testCases;
+    if (!(std::cin >> testCases)) return 0;
 
-    string array[100]; // store up to 100 results
-    int z = 0;
-
-    while (n--) {
-        string c_string = ""; // reset for each board
-
-        for (int i = 0; i < 8; i++) {
-            for (int j = 0; j < 8; j++) {
-                char ch;
-                cin >> ch;
-                if (ch >= 'a' && ch <= 'z') {
-                    c_string += ch;
-                }
+    for (int testCase = 0; testCase < testCases; ++testCase) {
+        std::string word;
+        for (int row = 0; row < 8; ++row) {
+            std::string line;
+            if (!(std::cin >> line)) return 0;
+            for (char cell : line) {
+                if (cell != '.') word += cell;
             }
         }
 
-        array[z++] = c_string; // store word after reading the board
-    }
-
-    // Output results
-    for (int i = 0; i < z; i++) {
-        cout << array[i] << endl;
+        std::cout << word << '\n';
     }
 }
