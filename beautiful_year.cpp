@@ -4,8 +4,7 @@ int main()
 {
 
     int year;
-    cout << "year : ";
-    cin >> year;
+    if (!(cin >> year)) return 0;
 
     year++;
     while (true)
@@ -21,7 +20,7 @@ int main()
         int rem4 = y % 10;
 
         if(rem1 != rem2 && rem1 != rem3 && rem1 != rem4 && rem2 !=rem3 && rem2 != rem4 && rem3 != rem4){
-            cout<<year<<endl; // if digit are different mean that we get our result 
+            cout<<year<<endl; // if digit are different mean that we get our result
             break;
         }
 
