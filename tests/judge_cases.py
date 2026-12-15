@@ -5,7 +5,22 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+
+def word_on_paper_case():
+    words = ["a", "code", "practice"] * 333 + ["z"]
+    boards = []
+    for index, word in enumerate(words):
+        column = index % 8
+        start = index % (9 - len(word))
+        grid = ["........"] * 8
+        for row, letter in enumerate(word, start=start):
+            grid[row] = "." * column + letter + "." * (7 - column)
+        boards.extend(grid)
+    return f"{len(words)}\n" + "\n".join(boards) + "\n", "\n".join(words) + "\n"
+
+
 CASES = {
+    "word_on_paper.cpp": [word_on_paper_case()],
     "too_long_word.cpp": [("4\nword\nabcdefghij\nabcdefghijk\nlocalization\n", "word\nabcdefghij\na9k\nl10n\n")],
     "helpful_math.cpp": [("3+2+1\n", "1+2+3\n"), ("2\n", "2\n"), ("3+1+3+1\n", "1+1+3+3\n")],
     "beautiful_year.cpp": [("1987\n", "2013\n"), ("2013\n", "2014\n")],
