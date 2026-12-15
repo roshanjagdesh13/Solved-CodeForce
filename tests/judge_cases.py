@@ -35,6 +35,9 @@ CASES = {
     "too_long_word.cpp": [("4\nword\nabcdefghij\nabcdefghijk\nlocalization\n", "word\nabcdefghij\na9k\nl10n\n")],
     "helpful_math.cpp": [("3+2+1\n", "1+2+3\n"), ("2\n", "2\n"), ("3+1+3+1\n", "1+1+3+3\n")],
     "beautiful_year.cpp": [("1987\n", "2013\n"), ("2013\n", "2014\n")],
+    "mex_rose.cpp": [
+        ("6\n4 0\n0 0 1 4\n4 4\n0 1 2 3\n4 4\n4 4 4 4\n5 3\n0 3 3 2 5\n5 4\n0 4 5 5 5\n6 2\n2 2 2 3 4 6\n", "2\n0\n4\n2\n3\n3\n"),
+    ],
     "Hit_the_Lottery.cpp": [("125\n", "3\n"), ("43\n", "5\n"), ("1000000000\n", "10000000\n")],
 }
 
