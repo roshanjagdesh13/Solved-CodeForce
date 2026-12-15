@@ -1,41 +1,14 @@
 #include <iostream>
-using namespace std;
-int main()
-{
 
-    int n; // money in the account
-    cin >> n;
+int main() {
+    int amount;
+    if (!(std::cin >> amount)) return 0;
+
     int count = 0;
-    while (n != 0)
-    {
-
-        if (n >= 100)
-        {
-            n = n - 100;
-            count++;
-        }
-        else if (n >= 20 && n < 100)
-        {
-            n = n - 20;
-            count++;
-        }
-        else if (n >= 10 && n < 20)
-        {
-            n = n - 10;
-            count++;
-        }
-
-        else if (n >= 5 && n < 10)
-        {
-            n = n - 5;
-            count++;
-        }
-        else if (n >= 1 && n < 5)
-        {
-            n = n - 1;
-            count++;
-        }
+    const int denominations[] = {100, 20, 10, 5, 1};
+    for (int note : denominations) {
+        count += amount / note;
+        amount %= note;
     }
-
-    cout << count << endl;
+    std::cout << count << '\n';
 }
