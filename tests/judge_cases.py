@@ -19,7 +19,18 @@ def word_on_paper_case():
     return f"{len(words)}\n" + "\n".join(boards) + "\n", "\n".join(words) + "\n"
 
 
+def picky_cat_limit_case():
+    length = 100_000
+    first = length // 2 + 1
+    rest = (str(value) for value in range(1, length + 1) if value != first)
+    return f"1\n{length}\n{first} " + " ".join(rest) + "\n", "YES\n"
+
+
 CASES = {
+    "picky_cat.cpp": [
+        ("5\n4\n3 1 2 4\n4\n4 1 2 3\n3\n1 -2 -3\n5\n-4 1 -2 3 5\n1\n0\n", "YES\nNO\nYES\nNO\nYES\n"),
+        picky_cat_limit_case(),
+    ],
     "word_on_paper.cpp": [word_on_paper_case()],
     "too_long_word.cpp": [("4\nword\nabcdefghij\nabcdefghijk\nlocalization\n", "word\nabcdefghij\na9k\nl10n\n")],
     "helpful_math.cpp": [("3+2+1\n", "1+2+3\n"), ("2\n", "2\n"), ("3+1+3+1\n", "1+1+3+3\n")],
