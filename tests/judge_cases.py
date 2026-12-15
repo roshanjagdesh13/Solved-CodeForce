@@ -6,6 +6,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "too_long_word.cpp": [("4\nword\nabcdefghij\nabcdefghijk\nlocalization\n", "word\nabcdefghij\na9k\nl10n\n")],
     "helpful_math.cpp": [("3+2+1\n", "1+2+3\n"), ("2\n", "2\n"), ("3+1+3+1\n", "1+1+3+3\n")],
     "beautiful_year.cpp": [("1987\n", "2013\n"), ("2013\n", "2014\n")],
     "Hit_the_Lottery.cpp": [("125\n", "3\n"), ("43\n", "5\n"), ("1000000000\n", "10000000\n")],

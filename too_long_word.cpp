@@ -1,30 +1,18 @@
-#include<iostream>
-using namespace std;
+#include <iostream>
+#include <string>
 
 int main() {
-    int n;
-    cin >> n;
-    char first,last;
-    int mid;
-    string arr[n];
+    int count;
+    if (!(std::cin >> count)) return 0;
 
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
+    for (int index = 0; index < count; ++index) {
+        std::string word;
+        if (!(std::cin >> word)) return 0;
 
-    for (int j = 0; j < n; j++) {
-        int length = arr[j].length();
-
-        if (length > 10){
-             first = arr[j][0];
-             last = arr[j][length - 1];
-             mid= (length - 2);
-           cout << first << mid << last << endl;
-
-            }
-            else {
-                cout<<arr[j]<<endl;
-            }
-
+        if (word.size() > 10) {
+            std::cout << word.front() << word.size() - 2 << word.back() << '\n';
+        } else {
+            std::cout << word << '\n';
         }
     }
+}
